@@ -1,0 +1,207 @@
+				React - Components, State,Props
+ 
+						        **COMPONENTS**
+Q.1  What are components in React? Explain the difference between functional components and class components.
+
+->   Components are the building blocks of a React application. They are reusable pieces of UI that can have their own structure HTML, style CSS, and behavior JavaScript.
+
+-> There are two Types of components: 
+    1. Functional Components: A JavaScript function that returns JSX. Uses hooks like useState, useEffect to manage state and lifecycle. Preferred in modern React
+    2. class Components: ES6 classes that extend React.Component. must include a render() method that returns JSX.
+
+
+Q.2  How do you pass data to a component using props?
+
+-> Props short for properties allow us to pass data from parent to child components.
+-> Props are read-only child can’t modify them.
+
+-> function Child(props) {
+  return <h2>Hello, {props.name}</h2>;
+}
+
+function Parent() {
+  return <Child name="Dhanish" />;
+}
+
+
+Q.3  What is the role of render() in class components?
+-> In class components, the render() method is mandatory.
+-> It tells React what to display on the UI.
+-> It must return JSX UI elements.
+-> Whenever state or props change, render() runs again to update the UI.
+
+ --> PRACTICAL - 1:  Create a functional component Greeting that accepts a name as a prop and displays "Hello, [name]!".
+
+-> import React from "react";
+
+function Greeting(props) {
+  return <h1>Hello, {props.name}!</h1>;
+}
+
+export default Greeting;
+
+-> import React from "react";
+import Greeting from "./Greeting";
+
+function App() {
+  return (
+    <div>
+      <Greeting name="Dhanish" />
+    </div>
+  );
+}
+
+export default App;
+
+
+--> PRACTICAL - 2: Create a class component WelcomeMessage that displays "Welcome to React!" and render() method.
+
+
+-> import React, { Component } from "react";
+
+class WelcomeMessage extends Component {
+  render() {
+    return <h1>Welcome to React!</h1>;
+  }
+}
+
+export default WelcomeMessage;
+
+-> import React from "react";
+import WelcomeMessage from "./WelcomeMessage";
+
+function App() {
+  return (
+    <div>
+      <WelcomeMessage />
+    </div>
+  );
+}
+
+export default App;
+
+
+					       **Props and States**
+
+Q.1  What are props in React.js? How are props different from state?
+
+-> Props short for "properties" are used to pass data from a parent component to a child component.
+-> They are read-only.The child can use them, but cannot change them.
+-> Think of props like arguments you pass to a function.
+
+
+Q.2 Explain the concept of state in React and how it is used to manage componentdata.
+
+-> State is a built-in React object that stores data belonging to a component.
+-> It represents dynamic information that can change over time like user input, API responses, counters, toggles, etc.
+-> When state changes, React automatically re-renders the component to update the UI.
+
+-> Use of state:
+import React, { useState } from "react";
+
+function Counter() {
+
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p> 
+      <button onClick={() => setCount(count + 1)}>Increase</button>
+      <button onClick={() => setCount(count - 1)}>Decrease</button>
+    </div>
+  );
+}
+
+export default Counter;
+
+
+Q.3 Why is this.setState() used in class components, and how does it work?
+
+-> In class components, state is managed inside this.state.
+-> But we cannot update state directly.
+-> React provides this.setState() to update the state properly.
+-> this.setState() tells React that update the state object and re-render the object
+
+->> How it works?
+-> this.setState() is asynchronous react batches multiple updates for performance.
+-> It merges the new state with the old state
+
+
+--> PRACTICAL - 1: Create a React component UserCard that accepts name, age, and location as props and displays them in a card format
+
+// UserCrad.jsx
+->  import React from "react";
+
+function UserCard({ name, age, location }) {
+  return (
+   <>
+      <h2>{name}</h2>
+      <p>Age: {age}</p>
+      <p>Location: {location}</p>
+   </>
+  );
+}
+
+
+
+export default UserCard;
+
+// App.jsx
+import React from "react";
+import UserCard from "./UserCard";
+
+function App() {
+  return (
+    <div>
+      <UserCard name="Dhanish" age={22} location="Mumbai" />
+      <UserCard name="Alex" age={25} location="New York" />
+    </div>
+  );
+}
+
+export default App;
+
+
+--> PRACTICAL - 2:Create a Counter component with a button that increments a count value using React state. Display the current count on the screen.
+
+-> import React, { useState } from "react";
+
+function Counter() {
+   const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </div>
+  );
+}
+
+
+export default Counter;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
